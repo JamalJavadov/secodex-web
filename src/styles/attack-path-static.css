@@ -1,0 +1,113 @@
+.attack-path-static {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  padding: 2rem;
+}
+
+.attack-path-static__surface,
+.attack-path-static__defense {
+  position: absolute;
+  inset: 17%;
+  border: 1px solid rgba(118, 244, 255, 0.22);
+  transform: rotate(-9deg);
+}
+
+.attack-path-static__surface {
+  background-image:
+    linear-gradient(rgba(118, 244, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(118, 244, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.attack-path-static__defense {
+  inset: 25%;
+  border-color: rgba(118, 244, 255, 0.16);
+  border-radius: 999px;
+  opacity: 0.45;
+}
+
+.attack-path-static__defense.is-active {
+  border-color: rgba(118, 244, 255, 0.56);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
+}
+
+.attack-path-static__node {
+  position: absolute;
+  z-index: 2;
+  width: 0.95rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(118, 244, 255, 0.74);
+  background: rgba(0, 229, 255, 0.18);
+}
+
+.attack-path-static__node--primary {
+  left: 21%;
+  top: 29%;
+}
+
+.attack-path-static__node--edge-a {
+  left: 27%;
+  bottom: 25%;
+  border-color: rgba(255, 154, 163, 0.74);
+  background: rgba(255, 53, 74, 0.18);
+}
+
+.attack-path-static__node--edge-b {
+  right: 24%;
+  top: 34%;
+}
+
+.attack-path-static__node--core {
+  left: 50%;
+  top: 50%;
+  width: 1.45rem;
+  transform: translate(-50%, -50%);
+  background: rgba(118, 244, 255, 0.26);
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.2);
+}
+
+.attack-path-static__route {
+  position: absolute;
+  z-index: 1;
+  left: 26%;
+  top: 51%;
+  width: 48%;
+  height: 2px;
+  transform: rotate(-14deg);
+  background: linear-gradient(90deg, rgba(118, 244, 255, 0), rgba(118, 244, 255, 0.66), rgba(118, 244, 255, 0));
+}
+
+.attack-path-static__route.is-red {
+  background: linear-gradient(90deg, rgba(255, 154, 163, 0), rgba(255, 154, 163, 0.9), rgba(255, 154, 163, 0));
+}
+
+.attack-path-static__panel {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 8, 15, 0.8);
+  padding: 0.85rem 1rem;
+}
+
+.attack-path-static__panel span,
+.attack-path-static__panel strong {
+  display: block;
+}
+
+.attack-path-static__panel span {
+  color: rgba(118, 244, 255, 0.74);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.attack-path-static__panel strong {
+  margin-top: 0.28rem;
+  color: rgba(255, 255, 255, 0.9);
+}

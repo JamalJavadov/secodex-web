@@ -1,0 +1,309 @@
+.anchor-target {
+  position: absolute;
+  top: calc(var(--nav-height) * -1);
+  display: block;
+  width: 1px;
+  height: 1px;
+}
+
+.attack-path-section {
+  position: relative;
+  overflow: clip;
+  padding-block: 5rem;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 53, 74, 0.1), transparent 28rem),
+    radial-gradient(circle at 72% 12%, rgba(0, 229, 255, 0.11), transparent 30rem),
+    linear-gradient(180deg, rgba(5, 7, 13, 0) 0%, rgba(7, 11, 20, 0.86) 18%, rgba(5, 7, 13, 0) 100%);
+}
+
+.attack-path-section::before {
+  position: absolute;
+  inset: 6% 0 auto;
+  height: 1px;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(118, 244, 255, 0.28), transparent);
+}
+
+.attack-path-sticky {
+  position: relative;
+}
+
+.attack-path-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.attack-path-copy {
+  position: relative;
+  z-index: 4;
+}
+
+.attack-path-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(118, 244, 255, 0.72);
+}
+
+.attack-path-copy h2 {
+  max-width: 46rem;
+  margin-top: 1.15rem;
+  font-size: clamp(2.35rem, 6vw, 4.85rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.attack-path-copy > p:not(.attack-path-kicker) {
+  max-width: 39rem;
+  margin-top: 1.4rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 1.05rem;
+  line-height: 1.78;
+}
+
+.attack-path-stage {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  isolation: isolate;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018) 38%, rgba(255, 255, 255, 0.04)),
+    radial-gradient(circle at 48% 42%, rgba(0, 229, 255, 0.13), transparent 16rem),
+    radial-gradient(circle at 20% 76%, rgba(255, 53, 74, 0.08), transparent 13rem),
+    #050913;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 90px rgba(0, 0, 0, 0.24);
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px));
+}
+
+.attack-path-stage::before,
+.attack-path-stage::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.attack-path-stage::before {
+  inset: 1.1rem;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+.attack-path-stage::after {
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(118, 244, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(118, 244, 255, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+}
+
+.attack-path-red-field,
+.attack-path-blue-field,
+.attack-path-report-field,
+.attack-path-resolved-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.attack-path-red-field {
+  background:
+    linear-gradient(132deg, transparent 0 34%, rgba(255, 53, 74, 0.22) 48%, transparent 61%),
+    radial-gradient(circle at 24% 67%, rgba(255, 53, 74, 0.24), transparent 14rem);
+}
+
+.attack-path-blue-field {
+  background:
+    radial-gradient(circle at 55% 50%, transparent 0 26%, rgba(118, 244, 255, 0.12) 27%, transparent 35%),
+    radial-gradient(circle at 77% 66%, rgba(0, 229, 255, 0.2), transparent 15rem);
+}
+
+.attack-path-report-field {
+  background:
+    linear-gradient(90deg, transparent 0 52%, rgba(185, 156, 255, 0.14) 71%, transparent),
+    radial-gradient(circle at 72% 38%, rgba(185, 156, 255, 0.15), transparent 12rem);
+}
+
+.attack-path-resolved-field {
+  background:
+    radial-gradient(circle at 52% 44%, rgba(118, 244, 255, 0.2), transparent 17rem),
+    linear-gradient(180deg, transparent 0 54%, rgba(0, 229, 255, 0.08));
+}
+
+.attack-path-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.attack-path-rail {
+  display: grid;
+  gap: 0.72rem;
+  margin-top: 2rem;
+}
+
+.attack-path-phase {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)),
+    rgba(8, 13, 24, 0.54);
+  padding: 1rem;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    opacity 180ms ease;
+}
+
+.attack-path-phase::before {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  content: "";
+  background: rgba(118, 244, 255, 0.22);
+  transition:
+    width 180ms ease,
+    background 180ms ease;
+}
+
+.attack-path-phase--active {
+  transform: translateX(-4px);
+  border-color: rgba(118, 244, 255, 0.34);
+  background:
+    radial-gradient(circle at 0 0, rgba(0, 229, 255, 0.12), transparent 14rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.026)),
+    rgba(9, 15, 27, 0.78);
+}
+
+.attack-path-section[data-active-phase="Validate"] .attack-path-phase--active {
+  border-color: rgba(255, 154, 163, 0.34);
+}
+
+.attack-path-phase--active::before {
+  width: 4px;
+  background: #76f4ff;
+}
+
+.attack-path-section[data-active-phase="Validate"] .attack-path-phase--active::before {
+  background: #ff9aa3;
+}
+
+.attack-path-phase__meta,
+.attack-path-phase__footer,
+.attack-path-report__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.attack-path-phase__meta {
+  color: rgba(118, 244, 255, 0.72);
+}
+
+.attack-path-phase h3 {
+  margin-top: 0.65rem;
+  font-size: 1.06rem;
+  font-weight: 650;
+  line-height: 1.28;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.attack-path-phase p {
+  margin-top: 0.54rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.91rem;
+  line-height: 1.62;
+}
+
+.attack-path-phase__footer {
+  margin-top: 0.84rem;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.attack-path-report {
+  position: absolute;
+  right: 1.45rem;
+  bottom: 1.45rem;
+  z-index: 3;
+  width: min(290px, calc(100% - 3rem));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 8, 15, 0.76);
+  padding: 1rem;
+  backdrop-filter: blur(18px);
+}
+
+.attack-path-report__topline {
+  color: rgba(118, 244, 255, 0.66);
+}
+
+.attack-path-report__finding {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  margin-top: 0.95rem;
+  align-items: center;
+}
+
+.attack-path-report__finding > span {
+  display: grid;
+  width: 2.55rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(118, 244, 255, 0.3);
+  color: #76f4ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.attack-path-report__finding > span.is-red {
+  border-color: rgba(255, 154, 163, 0.38);
+  color: #ff9aa3;
+}
+
+.attack-path-report__finding strong {
+  display: block;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.attack-path-report__finding small {
+  display: block;
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.72rem;
+}
+
+.attack-path-report__bars {
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 1rem;
+}
+
+.attack-path-report__bars span {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 244, 255, 0.85), rgba(185, 156, 255, 0.38));
+  transition: width 240ms ease;
+}
